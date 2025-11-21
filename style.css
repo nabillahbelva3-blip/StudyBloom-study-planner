@@ -1,0 +1,501 @@
+/* --- 1. GENERAL STYLES & THEMEING (PASTEL POP) --- */
+:root {
+    /* Tema Default: Pastel Pop */
+    --primary-color: #AEC6CF; /* Soft Blue/Baby Blue */
+    --secondary-color: #FFB3BA; /* Pastel Pink */
+    --accent-color: #FFDDAA; /* Soft Yellow */
+    --vibrant-color: #9C77E4; /* Soft Purple untuk Aksen */
+    --text-color: #333;
+    --background-color: #FFF8F0; /* Off-White / Creamy White */
+    --card-background: #FFFFFF;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --title-font: 'Playfair Display', serif;
+    --body-font: 'Quicksand', sans-serif;
+}
+
+/* Tema Kontras (Dark Pop) - Opsi Ganti Tema */
+body.blue-theme {
+    --primary-color: #4682B4; 
+    --secondary-color: #F08080; 
+    --accent-color: #FFEBCC; 
+    --vibrant-color: #4CAF50;
+    --text-color: #F0F0F0;
+    --background-color: #363945; /* Darker Background */
+    --card-background: #4A4D57;
+    --shadow-light: rgba(255, 255, 255, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--background-color); 
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s, color 0.5s;
+    background-attachment: fixed; 
+
+    /* --- BACKGROUND CUTE LOKAL & POLA (TETAP SANGAT STABIL) --- */
+    background-image: 
+        url('images/cupcake.png'), 
+        url('images/bear.png'),
+        /* Pola polkadot halus */
+        radial-gradient(var(--secondary-color) 1.5px, transparent 1.5px),
+        radial-gradient(var(--accent-color) 1.5px, transparent 1.5px);
+
+    background-size: 
+        120px,   /* Cupcake */
+        180px,   /* Beruang */
+        40px 40px, /* Polkadot 1 */
+        40px 40px; /* Polkadot 2 */
+
+    background-repeat: no-repeat, no-repeat, repeat, repeat;
+    background-position: 
+        top 20px right 30px,      
+        bottom 20px left 30px,    
+        0 0, 
+        20px 20px; /* Offset polkadot kedua */
+}
+
+.title-font {
+    font-family: var(--title-font);
+    font-weight: 700;
+}
+
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 2. LOADING & INPUT NAMA SCREEN STYLES --- */
+#loadingScreen {
+    flex-direction: column;
+}
+
+.loader {
+    text-align: center;
+    background: var(--card-background); 
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px var(--shadow-light);
+}
+
+.flower-icon {
+    font-size: 4rem;
+    animation: bounce 1s infinite alternate; /* Animasi lebih ceria */
+    color: var(--vibrant-color);
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+.name-box {
+    background-color: var(--card-background);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    text-align: center;
+    border: 3px solid var(--primary-color); /* Aksen lucu */
+}
+
+#userNameInput {
+    padding: 12px;
+    margin: 20px 0;
+    border: 3px dashed var(--vibrant-color); /* Border putus-putus lucu */
+    border-radius: 15px;
+    width: 80%;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+button {
+    background-color: var(--vibrant-color); /* Tombol utama lebih menonjol */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 0 var(--secondary-color); /* Efek 3D ringan */
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--secondary-color);
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+
+/* --- 3. DASHBOARD & CARD STYLES --- */
+header {
+    width: 90%;
+    max-width: 1200px;
+    padding: 30px 0 20px;
+    position: relative; 
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+}
+
+.header-utilities {
+    position: absolute; 
+    top: 30px;
+    right: 20px; 
+    display: flex;
+    gap: 10px; 
+    align-items: center;
+}
+
+header h1 {
+    margin-top: 20px; 
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    color: var(--vibrant-color);
+}
+
+#themeToggle {
+    padding: 8px 12px; 
+    font-size: 0.9rem;
+}
+
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    width: 90%;
+    max-width: 1200px;
+    padding-bottom: 50px;
+}
+
+.card {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 25px; /* Lebih bulat */
+    box-shadow: 0 10px 20px var(--shadow-light);
+    min-height: 250px;
+    transition: transform 0.3s ease-in-out;
+    position: relative; 
+    overflow: hidden; 
+    border: 2px solid var(--primary-color); /* Border pada kartu */
+}
+
+.card:hover {
+    transform: translateY(-8px) rotate(-1deg); /* Efek miring sedikit */
+}
+
+.card h2 {
+    font-family: var(--title-font);
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    position: relative;
+    padding-left: 5px;
+}
+
+/* --- 4. TIMER STYLES --- */
+.timer-display {
+    font-family: monospace;
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--vibrant-color); /* Warna yang lebih menonjol */
+    margin: 10px 0 20px;
+    text-align: center;
+    text-shadow: 2px 2px 4px var(--accent-color); /* Efek bayangan */
+}
+
+.timer-options button {
+    background: var(--accent-color);
+    color: var(--text-color);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    margin: 0 5px;
+    box-shadow: none;
+    transition: background-color 0.3s;
+}
+
+.timer-options button.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.timer-controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Tombol Start/Pause/Reset */
+.timer-controls button {
+    box-shadow: 0 3px 0 var(--secondary-color); 
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* --- 5. TO-DO LIST STYLES --- */
+.todo-card input[type="text"],
+.todo-card input[type="date"] {
+    width: calc(50% - 8px);
+    padding: 10px;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+}
+.todo-card input:focus {
+    border-color: var(--vibrant-color);
+}
+.todo-card button {
+    padding: 10px 15px;
+    box-shadow: 0 3px 0 var(--accent-color);
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+.todo-card button:hover {
+    background-color: var(--vibrant-color);
+    color: white;
+}
+
+#todoList {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+#todoList li {
+    background-color: #fcfcfc;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid var(--vibrant-color); /* Warna yang lebih mencolok */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.done {
+    text-decoration: line-through;
+    color: #999;
+    border-left: 5px solid #ccc !important;
+}
+
+#todoList li button {
+    background: none;
+    border: none;
+    color: #FF6666;
+    font-size: 1rem;
+    margin-left: 10px;
+    cursor: pointer;
+    padding: 0 5px;
+    box-shadow: none;
+}
+#todoList li button:hover {
+    color: red;
+}
+
+
+/* --- 6. MINI NOTE STYLES --- */
+#notesListContainer {
+    max-height: 120px; /* Diperkecil agar textarea lebih luas */
+    overflow-y: auto; 
+    margin-bottom: 15px;
+    padding-right: 5px;
+}
+
+#notesListContainer div {
+    background-color: var(--accent-color); /* Warna berbeda */
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--vibrant-color);
+}
+
+#noteInput {
+    width: 100%;
+    height: 100px; /* Diperluas */
+    padding: 10px;
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    resize: none;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.note-quote-card button {
+    width: 100%;
+    box-shadow: 0 3px 0 var(--secondary-color);
+    background-color: var(--vibrant-color);
+}
+.note-quote-card button:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* --- 7. QUOTES CARD STYLES --- */
+.quote-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.quote-card p {
+    font-style: italic;
+    font-size: 1.2rem !important;
+    line-height: 1.5;
+    color: var(--vibrant-color);
+    margin: 15px 0;
+}
+.quote-card button {
+    box-shadow: 0 3px 0 var(--accent-color);
+    background-color: var(--primary-color);
+}
+.quote-card button:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* --- 8. MOOD TRACKER STYLES --- */
+.mood-selection {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.mood-icon {
+    font-size: 2.5rem; /* Lebih besar */
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.2s;
+    text-shadow: 1px 1px 2px var(--accent-color);
+}
+
+.mood-icon:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.mood-icon.selected {
+    opacity: 1;
+    transform: scale(1.3);
+    border: 3px solid var(--vibrant-color); /* Border lebih tebal */
+    border-radius: 50%;
+    padding: 5px;
+    background-color: var(--accent-color);
+}
+
+/* --- 9. HABIT TRACKER STYLES (Tata letak rapi) --- */
+.habit-list {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
+    gap: 12px; 
+}
+
+.habit-list label {
+    background-color: var(--accent-color); /* Warna aksen */
+    padding: 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex; 
+    align-items: center;
+    border: 1px solid var(--secondary-color);
+    transition: background-color 0.2s;
+    font-weight: 600;
+    font-size: 0.95rem; 
+}
+
+.habit-list label:hover {
+    background-color: var(--secondary-color);
+}
+
+.habit-list input[type="checkbox"] {
+    margin-right: 8px; 
+    accent-color: var(--vibrant-color); 
+    transform: scale(1.2);
+}
+
+
+/* --- 10. CALCULATOR STYLES --- */
+.calc-display {
+    width: 100%;
+    text-align: right;
+    font-size: 1.8rem;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px solid var(--vibrant-color);
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calc-btn {
+    padding: 15px 10px;
+    font-size: 1.2rem;
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--secondary-color);
+}
+
+.calc-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.calc-btn[data-value="="] {
+    grid-column: span 1;
+    background-color: var(--vibrant-color);
+    color: white;
+}
+.calc-btn[data-value="C"] {
+    background-color: #FF5E5E; /* Merah cerah */
+}
+.calc-btn.zero {
+    grid-column: span 2;
+}
+
+/* --- 11. ANIMASI BUNGA TURUN (FLOWER SHOWER) --- */
+.falling-flower {
+    position: absolute;
+    opacity: 0;
+    animation: fall 3s ease-in forwards;
+    z-index: 10;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+}

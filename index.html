@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBloom 🌸 - Fokus dan Produktif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loadingScreen" class="screen">
+        <div class="loader">
+            <div class="flower-icon">🌸</div>
+            <p>StudyBloom sedang mekar...</p>
+        </div>
+    </div>
+
+    <div id="nameInputScreen" class="screen hidden">
+        <div class="name-box">
+            <h1 class="title-font">Selamat datang di StudyBloom!</h1>
+            <p>Siapa nama pelajar hebat ini?</p>
+            <input type="text" id="userNameInput" placeholder="Ketik namamu di sini..." maxlength="20">
+            <button onclick="saveNameAndGoToDashboard()">Mulai Belajar!</button>
+        </div>
+    </div>
+
+    <div id="dashboard" class="screen hidden">
+        <header>
+            <div class="header-utilities">
+                <button id="themeToggle" onclick="toggleTheme()">Ganti Tema</button>
+            </div>
+            
+            <h1 class="title-font">Halo, <span id="userNameDisplay">Pelajar</span>! Saatnya Fokus 🌼</h1>
+        </header>
+
+        <main class="grid-layout">
+            
+            <div class="card timer-card">
+                <h2>⏱️ Timer Fokus</h2>
+                <div id="timerDisplay" class="timer-display">25:00</div>
+                <div class="timer-options">
+                    <button data-time="15">15m</button>
+                    <button data-time="20">20m</button>
+                    <button data-time="25" class="active">25m</button>
+                    <button data-time="30">30m</button>
+                    <button data-time="45">45m</button>
+                    <button data-time="60">60m</button>
+                </div>
+                <div class="timer-controls">
+                    <button id="startButton">Start</button>
+                    <button id="pauseButton" disabled>Pause</button>
+                    <button id="resetButton">Reset</button>
+                </div>
+            </div>
+
+            <div class="card todo-card">
+                <h2>✅ To-Do List</h2>
+                <input type="text" id="todoInput" placeholder="Tugas baru...">
+                <input type="date" id="todoDeadline">
+                <button onclick="addTodo()">Tambah</button>
+                <ul id="todoList">
+                    </ul>
+            </div>
+
+            <div class="card habit-card">
+                <h2>✨ Habit Tracker</h2>
+                <div class="habit-list">
+                    <label><input type="checkbox" data-habit="Belajar"> Belajar 30 menit</label>
+                    <label><input type="checkbox" data-habit="Baca"> Baca buku pelajaran</label>
+                    <label><input type="checkbox" data-habit="Review"> Review catatan</label>
+                    <label><input type="checkbox" data-habit="Tugas"> Ngerjain tugas</label>
+                    <label><input type="checkbox" data-habit="Latihan"> Latihan soal</label>
+                    <label><input type="checkbox" data-habit="Hafalan"> Hafalan (ayat, rumus, vocab)</label>
+                    <label><input type="checkbox" data-habit="JedaSosmed"> Jeda dari sosial media</label>
+                    <label><input type="checkbox" data-habit="SelfCare"> Self-care 10 menit</label>
+                </div>
+                <div id="flowerShower" class="flower-shower"></div> 
+            </div>
+
+            <div class="card note-quote-card">
+                <h2>📝 Catatan Cepat (Mini Note)</h2>
+                <div id="notesListContainer">
+                    </div>
+                <textarea id="noteInput" placeholder="Catatan baru Anda..."></textarea>
+                <button onclick="addNote()">Tambah Catatan Baru</button>
+            </div>
+            
+            <div class="card quote-card">
+                <h2>💖 Kata-Kata Motivasi</h2>
+                <p id="motivationalQuote" class="title-font" style="font-size: 1.1rem; line-height: 1.4;">
+                    Tekan tombol "Ganti Quotes" untuk mendapatkan inspirasi baru!
+                </p>
+                <button onclick="displayRandomQuote()">Ganti Quotes</button>
+            </div>
+
+            <div class="card utility-card">
+                <h2>💖 Mood Tracker</h2>
+                <div class="mood-selection">
+                    <span data-mood="senang" class="mood-icon" title="Senang">😄</span>
+                    <span data-mood="tenang" class="mood-icon" title="Tenang">😌</span>
+                    <span data-mood="sedih" class="mood-icon" title="Sedih">😢</span>
+                    <span data-mood="lelah" class="mood-icon" title="Lelah">😩</span>
+                </div>
+                <p id="moodDescription" style="text-align: center; margin-bottom: 15px; font-style: italic;">Pilih mood Anda hari ini.</p>
+
+                <hr>
+
+                <h2>🧮 Kalkulator Mini</h2>
+                <input type="text" id="calcDisplay" value="0" readonly class="calc-display">
+                <div class="calc-grid">
+                    <button class="calc-btn" data-value="C">C</button>
+                    <button class="calc-btn" data-value="/">/</button>
+                    <button class="calc-btn" data-value="*">x</button>
+                    <button class="calc-btn" data-value="7">7</button>
+                    <button class="calc-btn" data-value="8">8</button>
+                    <button class="calc-btn" data-value="9">9</button>
+                    <button class="calc-btn" data-value="-">-</button>
+                    <button class="calc-btn" data-value="4">4</button>
+                    <button class="calc-btn" data-value="5">5</button>
+                    <button class="calc-btn" data-value="6">6</button>
+                    <button class="calc-btn" data-value="+">+</button>
+                    <button class="calc-btn" data-value="1">1</button>
+                    <button class="calc-btn" data-value="2">2</button>
+                    <button class="calc-btn" data-value="3">3</button>
+                    <button class="calc-btn" data-value="=">=</button>
+                    <button class="calc-btn zero" data-value="0">0</button>
+                    <button class="calc-btn" data-value=".">.</button>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
